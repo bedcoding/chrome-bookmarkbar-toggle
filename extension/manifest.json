@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "북마크바 토글",
   "description": "아이콘을 누를 때마다 북마크바를 숨기거나 다시 보여 줍니다.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwzjG64UkA8So9NS6Qoi5RSuAcZV1Ij+aVf2qYAF6amLpuHlOJtwpJB7ZgKm5Cfz6SUVYh0GKJV7u4blXs1VXnA42FlxUrjKHsMkP3qen2dzWUXaBxSV7l3Jkc7pdumIAk5/vkbwBKh/6nkySIF2BB3AgbS9coRmzxK3YxNPoPeNPJieP8izdYjYP3jxbhJ8QzZJPvxZdRR7AG2uGuAWA59dmFmjXTrhZJDUJq3m6i/tLvrQSforozGZ98GzVAQ2rcCAzt61bod3NVFZ5HEWE34SB190Obi1307zeA4SAvxta9YrRtK8zqfFr3O8ObFNYtLH9AqMQmqRSP2sdGH/srwIDAQAB",
   "permissions": [
     "nativeMessaging"

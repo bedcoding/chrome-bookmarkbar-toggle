@@ -10,6 +10,7 @@ EXTENSION_ID="dlfelmmdfkllajpjmaedinehfbijkoim"
 HOST_NAME="local.bookmarkbar_toggle"
 
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(dirname "$SRC_DIR")"
 APP_DIR="$HOME/Library/Application Support/BookmarkBarToggle"
 HOST_BIN="$APP_DIR/BookmarkBarToggle"
 MANIFEST_DIR="$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts"
@@ -28,7 +29,7 @@ BUILD_DIR="$(mktemp -d)"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
 echo "도우미를 빌드합니다."
-swiftc -O -o "$BUILD_DIR/BookmarkBarToggle" "$SRC_DIR/host/main.swift"
+swiftc -O -o "$BUILD_DIR/BookmarkBarToggle" "$SRC_DIR/main.swift"
 if ! codesign --force --sign - --identifier "$HOST_NAME" "$BUILD_DIR/BookmarkBarToggle" >/dev/null 2>&1; then
   echo "도우미 서명에 실패했습니다." >&2
   exit 1
@@ -48,7 +49,7 @@ else
 fi
 
 rm -rf "$APP_DIR/extension"
-cp -R "$SRC_DIR/extension" "$APP_DIR/extension"
+cp -R "$ROOT_DIR/extension" "$APP_DIR/extension"
 
 cat > "$MANIFEST" <<EOF
 {
