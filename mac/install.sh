@@ -20,8 +20,10 @@ if [ "$(uname)" != "Darwin" ]; then
   echo "macOS에서만 동작합니다." >&2
   exit 1
 fi
-if ! command -v swiftc >/dev/null 2>&1; then
-  echo "swiftc가 없습니다. 먼저 xcode-select --install로 명령어 도구를 설치하세요." >&2
+# 명령어 도구가 없어도 /usr/bin/swiftc 자체는 있어서, swiftc가 있는지로는 알 수 없다.
+if ! xcode-select -p >/dev/null 2>&1; then
+  echo "Xcode 명령어 도구가 없습니다. xcode-select --install을 입력해 설치하세요. 이미 입력했다면 설치가 끝난 뒤 다시 실행하세요." >&2
+  echo "Xcode Command Line Tools are missing. Run xcode-select --install, wait until it finishes, then run this again." >&2
   exit 1
 fi
 
@@ -48,8 +50,11 @@ else
   mv -f "$BUILD_DIR/BookmarkBarToggle" "$HOST_BIN"
 fi
 
-rm -rf "$APP_DIR/extension"
-cp -R "$ROOT_DIR/extension" "$APP_DIR/extension"
+# 웹 스토어에서 확장을 받은 사람은 mac 폴더만 있어도 도우미를 설치할 수 있다.
+if [ -d "$ROOT_DIR/extension" ]; then
+  rm -rf "$APP_DIR/extension"
+  cp -R "$ROOT_DIR/extension" "$APP_DIR/extension"
+fi
 
 cat > "$MANIFEST" <<EOF
 {
@@ -66,19 +71,20 @@ printf '%s' "$APP_DIR/extension" | pbcopy
 
 cat <<EOF
 
-설치를 마쳤습니다.
-확장 폴더 경로를 클립보드에 복사했습니다.
+설치를 마쳤습니다. (Installed. Return to Chrome and click the toolbar icon.)
 
-남은 단계
+아이콘을 처음 누르면 손쉬운 사용 허용 창이 뜹니다.
+시스템 설정에서 BookmarkBarToggle을 켠 뒤 아이콘을 다시 누르면 그때부터 동작합니다.
+
+웹 스토어에서 확장을 설치했다면 여기서 끝입니다.
+아니라면 아래 순서로 확장을 불러옵니다. 확장 폴더 경로는 클립보드에 복사해 두었습니다.
 1. 크롬에서 chrome://extensions를 열고 오른쪽 위 개발자 모드를 켭니다.
 2. [압축해제된 확장 프로그램 로드]를 누릅니다.
 3. 폴더 선택 창에서 Cmd+Shift+G, Cmd+V, Enter를 차례로 누릅니다.
    창에 manifest.json이 보이는 extension 폴더를 선택해야 합니다.
 4. 툴바의 퍼즐 아이콘에서 '북마크바 토글'을 고정합니다.
-5. 아이콘을 처음 누르면 손쉬운 사용 허용 창이 뜹니다.
-   시스템 설정에서 항목을 켠 뒤 아이콘을 다시 누르면 그때부터 동작합니다.
 
 확장 폴더: $APP_DIR/extension
 확장 ID: $EXTENSION_ID
-chrome://extensions에 보이는 ID가 위와 같아야 합니다.
+직접 불러온 확장이라면 chrome://extensions에 보이는 ID가 위와 같아야 합니다.
 EOF

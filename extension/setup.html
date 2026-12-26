@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>북마크바 토글: 도우미 설치</title>
+<link rel="icon" href="icons/icon32.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f3f5f8; --card: #fff; --text: #1f2933; --sub: #52606d; --line: #d9e0e8; --btn: #475569; --btn-text: #fff; --code: #eef2f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17191d; --card: #22262c; --text: #e6e9ed; --sub: #a7b0bb; --line: #363c45; --btn: #a9bacf; --btn-text: #17191d; --code: #2f353d; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  main { max-width: 640px; margin: 40px auto; padding: 0 16px; word-break: keep-all; overflow-wrap: anywhere; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; margin-bottom: 20px; }
+  h1 { font-size: 24px; line-height: 1.4; margin: 0 0 12px; }
+  h2 { font-size: 18px; margin: 24px 0 8px; }
+  p { margin: 0 0 12px; }
+  ol { margin: 0 0 12px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 6px; font: 14px Menlo, Consolas, "Malgun Gothic", monospace; }
+  a { color: inherit; }
+  .btn { display: inline-block; background: var(--btn); color: var(--btn-text); border-radius: 8px; padding: 10px 18px; text-decoration: none; font-weight: 600; margin-right: 14px; }
+  .note { color: var(--sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card" lang="ko">
+    <h1>도우미 프로그램을 설치해 주세요</h1>
+    <p>확장 프로그램은 북마크바를 직접 숨기거나 보이게 할 수 없습니다. 그래서 컴퓨터에 설치한 작은 도우미가 브라우저의 단축키를 대신 누릅니다. 도우미가 없으면 아이콘을 눌러도 북마크바가 바뀌지 않습니다. 구글 크롬에서만 동작합니다.</p>
+
+    <div data-os="win" hidden>
+      <p><a class="btn" href="https://github.com/bedcoding/chrome-bookmarkbar-toggle/archive/refs/heads/main.zip">도우미 받기 (ZIP)</a><a href="https://github.com/bedcoding/chrome-bookmarkbar-toggle">소스 코드 보기</a></p>
+      <h2>윈도우에 설치</h2>
+      <ol>
+        <li>받은 ZIP 파일을 마우스 오른쪽 버튼으로 누르고 [압축 풀기]를 고릅니다. ZIP 창 안에서 바로 실행하면 설치되지 않습니다.</li>
+        <li>풀린 폴더의 <code>windows</code> 폴더에서 <code>install.cmd</code>를 더블클릭합니다. install이 두 개로 보이면 유형이 'Windows 명령어 스크립트'인 파일입니다.</li>
+        <li>'파일 열기 - 보안 경고'가 나오면 [실행]을 누릅니다. 'Windows의 PC 보호'가 나오면 [추가 정보]를 누른 뒤 [실행]을 누릅니다. 인터넷에서 받은 설치 파일이라서 나오는 확인 창이고, 누르기 전에 위의 [소스 코드 보기]에서 내용을 볼 수 있습니다.</li>
+        <li>'설치를 마쳤습니다'가 보이면 크롬으로 돌아와 아이콘을 다시 누릅니다.</li>
+      </ol>
+      <p class="note">스마트 앱 컨트롤이 켜진 PC에서는 도우미가 차단되어 쓸 수 없습니다. 회사나 학교가 관리하는 PC에서도 막힐 수 있습니다.</p>
+      <p class="note">설치한 뒤에도 아이콘에 빨간 !가 붙으면, 아이콘에 마우스를 올려 이유를 확인하세요.</p>
+    </div>
+
+    <div data-os="mac" hidden>
+      <p><a class="btn" href="https://github.com/bedcoding/chrome-bookmarkbar-toggle/archive/refs/heads/main.zip">도우미 받기 (ZIP)</a><a href="https://github.com/bedcoding/chrome-bookmarkbar-toggle">소스 코드 보기</a></p>
+      <h2>macOS에 설치</h2>
+      <ol>
+        <li>터미널을 열고 <code>xcode-select --install</code>을 직접 입력한 뒤 Return을 누릅니다. 따로 뜨는 창에서 설치를 누르고 끝날 때까지 기다립니다. 이미 설치되어 있다는 영어 문구가 나오면 다음 단계로 넘어갑니다.</li>
+        <li>받은 ZIP 파일을 더블클릭해 풉니다.</li>
+        <li>터미널에 <code>bash</code>를 입력하고 한 칸 띄웁니다. Finder에서 <code>mac</code> 폴더의 <code>install.sh</code>를 터미널 창으로 끌어다 놓고 Return을 누릅니다. 터미널이 다운로드 폴더에 접근하려 한다는 창이 나오면 허용합니다.</li>
+        <li>'설치를 마쳤습니다'가 보이면 크롬으로 돌아와 아이콘을 다시 누릅니다. 손쉬운 사용 허용 창이 뜨면 시스템 설정에서 BookmarkBarToggle을 켜고 아이콘을 한 번 더 누릅니다.</li>
+      </ol>
+      <p class="note">설치한 뒤에도 아이콘에 빨간 !가 붙으면, 아이콘에 마우스를 올려 이유를 확인하세요.</p>
+    </div>
+
+    <p data-os="other" hidden>도우미는 윈도우와 macOS에만 설치할 수 있어서, 이 컴퓨터에서는 쓸 수 없습니다.</p>
+  </section>
+
+  <section class="card" lang="en">
+    <h1>Install the helper program</h1>
+    <p>An extension cannot show or hide the bookmarks bar by itself, so a small helper on your computer presses the browser's own shortcut. Without the helper, clicking the icon does not change the bookmarks bar. It works in Google Chrome only.</p>
+
+    <div data-os="win" hidden>
+      <p><a class="btn" href="https://github.com/bedcoding/chrome-bookmarkbar-toggle/archive/refs/heads/main.zip">Get the helper (ZIP)</a><a href="https://github.com/bedcoding/chrome-bookmarkbar-toggle">Source code</a></p>
+      <h2>Windows</h2>
+      <ol>
+        <li>Right-click the ZIP file and choose Extract All. The installer does not work from inside the ZIP window.</li>
+        <li>Double-click <code>install.cmd</code> in the <code>windows</code> folder. If you see two files named install, pick the one whose type is Windows Command Script.</li>
+        <li>If "Open File - Security Warning" appears, click Run. If "Windows protected your PC" appears, click More info, then Run anyway. Windows shows these prompts for installers downloaded from the internet. You can read the code first with the Source code link above.</li>
+        <li>When the window says Installed, return to Chrome and click the icon again.</li>
+      </ol>
+      <p class="note">The helper is blocked on PCs with Smart App Control turned on, and may be blocked on managed PCs.</p>
+      <p class="note">If the icon still shows a red ! after installing, hover over it to see the reason.</p>
+    </div>
+
+    <div data-os="mac" hidden>
+      <p><a class="btn" href="https://github.com/bedcoding/chrome-bookmarkbar-toggle/archive/refs/heads/main.zip">Get the helper (ZIP)</a><a href="https://github.com/bedcoding/chrome-bookmarkbar-toggle">Source code</a></p>
+      <h2>macOS</h2>
+      <ol>
+        <li>Open Terminal and type <code>xcode-select --install</code> to install the command line tools. Click Install in the window that appears and wait until it finishes. Skip this if you already have them.</li>
+        <li>Double-click the ZIP file to unzip it.</li>
+        <li>In Terminal, type <code>bash</code> and a space, drag <code>install.sh</code> from the <code>mac</code> folder into the window, and press Return. If Terminal asks for access to the Downloads folder, allow it.</li>
+        <li>When Terminal says Installed, return to Chrome and click the icon again. When macOS asks for Accessibility access, turn on BookmarkBarToggle in System Settings and click the icon once more.</li>
+      </ol>
+      <p class="note">If the icon still shows a red ! after installing, hover over it to see the reason.</p>
+    </div>
+
+    <p data-os="other" hidden>The helper is available for Windows and macOS only, so the extension does not work on this computer.</p>
+  </section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>

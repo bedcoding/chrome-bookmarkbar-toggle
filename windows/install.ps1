@@ -37,10 +37,13 @@ if ($LASTEXITCODE -ne 0) {
 New-Item -ItemType Directory -Force -Path $AppDir | Out-Null
 Move-Item -Force $BuildExe $HostExe
 
+# 웹 스토어에서 확장을 받은 사람은 windows 폴더만 있어도 도우미를 설치할 수 있다.
+$ExtensionSrc = Join-Path $RootDir 'extension'
 $ExtensionDir = Join-Path $AppDir 'extension'
-if (Test-Path $ExtensionDir) { Remove-Item -Recurse -Force $ExtensionDir }
-Copy-Item -Recurse (Join-Path $RootDir 'extension') $ExtensionDir
-Copy-Item -Force (Join-Path $PSScriptRoot 'uninstall.ps1') $AppDir
+if (Test-Path -LiteralPath $ExtensionSrc) {
+    if (Test-Path $ExtensionDir) { Remove-Item -Recurse -Force $ExtensionDir }
+    Copy-Item -Recurse -LiteralPath $ExtensionSrc $ExtensionDir
+}
 
 # Chrome은 BOM이 있는 JSON을 읽지 못할 수 있어서 BOM 없이 쓴다.
 $ManifestJson = [ordered]@{
@@ -76,9 +79,10 @@ if ($Registered -and $Registered.sValue -ne $Manifest) {
 
 Write-Host @"
 
-설치를 마쳤습니다.
+설치를 마쳤습니다. (Installed. Return to Chrome and click the toolbar icon.)
 
-남은 단계
+웹 스토어에서 확장을 설치했다면 여기서 끝입니다. 툴바의 아이콘을 누르면 됩니다.
+아니라면 아래 순서로 확장을 불러옵니다.
 1. 크롬에서 chrome://extensions를 열고 오른쪽 위 개발자 모드를 켭니다.
 2. [압축해제된 확장 프로그램 로드]를 누릅니다.
 3. 폴더 선택 창의 주소 표시줄에 아래 확장 폴더 경로를 붙여 넣고 Enter를 누른 뒤 [폴더 선택]을 누릅니다.
@@ -86,5 +90,5 @@ Write-Host @"
 
 확장 폴더: $ExtensionDir
 확장 ID: $ExtensionId
-chrome://extensions에 보이는 ID가 위와 같아야 합니다.
+직접 불러온 확장이라면 chrome://extensions에 보이는 ID가 위와 같아야 합니다.
 "@

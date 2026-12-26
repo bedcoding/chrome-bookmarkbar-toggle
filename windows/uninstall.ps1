@@ -8,8 +8,6 @@ $RegKey = "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$HostName"
 
 if (Test-Path $RegKey) { Remove-Item -Recurse -Force $RegKey }
 
-# 설치 폴더 안에서 실행해도 지울 수 있게 현재 위치를 옮긴다.
-Set-Location $env:TEMP
 if (Test-Path $AppDir) { Remove-Item -Recurse -Force $AppDir }
 
 Write-Host @'

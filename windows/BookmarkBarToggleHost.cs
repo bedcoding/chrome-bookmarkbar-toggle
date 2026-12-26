@@ -118,15 +118,15 @@ internal static class BookmarkBarToggleHost
         // 다른 프로그램에 Ctrl+Shift+B 가 잘못 들어가지 않도록, 맨 앞 창이 크롬일 때만 보낸다.
         if (!string.Equals(foreground, "chrome", StringComparison.OrdinalIgnoreCase))
         {
-            return Result(false, "not_chrome_foreground", foreground, foreground);
+            return Result(false, "not_chrome_foreground", null, null);
         }
 
         string error = SendCtrlShiftB();
         if (error != null)
         {
-            return Result(false, "event_failed", error, foreground);
+            return Result(false, "event_failed", error, null);
         }
-        return Result(true, null, null, foreground);
+        return Result(true, null, null, null);
     }
 
     private static string GetCommand(string request)
